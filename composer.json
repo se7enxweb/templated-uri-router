@@ -1,5 +1,5 @@
 {
-    "name": "ibexa/templated-uri-router",
+    "name": "se7enxweb/templated-uri-router",
     "description": "Fork of hautelook/templated-uri-router. Symfony RFC-6570 compatible router and URL Generator",
     "keywords": [
         "Symfony2",
@@ -20,7 +20,8 @@
         }
     ],
     "replace": {
-        "hautelook/templated-uri-router": "self.version"
+        "hautelook/templated-uri-router": "self.version",
+        "ibexa/templated-uri-router": "self.version"
     },
     "require": {
         "php": ">=8.3",
