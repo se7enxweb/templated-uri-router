@@ -55,16 +55,14 @@ class Rfc6570GeneratorTest extends TestCase
         $this->assertEquals('/foo/{placeholder}/{?bar}', $generator->generate('foo', array('foo' => '{placeholder}', 'bar' => 'barbar')));
     }
 
-    /**
-     * @expectedException \Symfony\Component\Routing\Exception\InvalidParameterException
-     */
     public function testStrictParameters()
     {
         $routes = $this->getRoutes(true);
 
         $router = new Rfc6570Generator($routes, new RequestContext());
 
-        $this->assertEquals('/foo/foobar/?{&bar}', $router->generate('foo', array('foo' => 'foobar', 'bar' => 'barbar')));
+        $this->expectException(\Symfony\Component\Routing\Exception\InvalidParameterException::class);
+        $router->generate('foo', array('foo' => 'foobar', 'bar' => 'barbar'));
     }
 
     public function testLooseParameters()
