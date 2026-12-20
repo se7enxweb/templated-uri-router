@@ -10,7 +10,7 @@ on:
 
 jobs:
     tests:
-        name: Tests
+        name: Tests (PHP ${{ matrix.php }}, Synergy ${{ matrix.synergy }})
         runs-on: "ubuntu-latest"
         timeout-minutes: 10
 
@@ -22,6 +22,14 @@ jobs:
                     - '8.1'
                     - '8.3'
                     - '8.6'
+                synergy:
+                    - '5.4'
+                # Synergy 3.4 (the Symfony 3.4 line of eZ Platform 2.5 and kernel 7.5) on the lowest and highest PHP.
+                include:
+                    - php: '7.4'
+                      synergy: '3.4'
+                    - php: '8.6'
+                      synergy: '3.4'
 
         steps:
             - uses: actions/checkout@v4
@@ -36,6 +44,7 @@ jobs:
             - name: Composer update (default security blocking)
               run: |
                   export COMPOSER_ROOT_VERSION=3.3.x-dev
+                  if [ "${{ matrix.synergy }}" = "3.4" ]; then composer require --no-update --no-interaction "se7enxweb/synergy:~3.4.62"; fi
                   if php -r 'exit(PHP_VERSION_ID < 80002 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/flysystem:^2.5.1"; fi
                   if php -r 'exit(PHP_VERSION_ID < 80200 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/jwt:4.3.1"; fi
                   if php -r 'exit(PHP_VERSION_ID < 80100 ? 0 : 1);'; then composer require --no-update --no-interaction "se7enxweb/graphql-php:^14.11.12"; fi
